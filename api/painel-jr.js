@@ -92,7 +92,7 @@ export default async function handler(req, res) {
       const nome = String(body.nome || '').slice(0, 200)
       if (!nome) return res.status(400).json({ error: 'Informe o nome do arquivo' })
       const path = `${id}/${randomUUID()}-${nome.replace(/[^\w.\-]+/g, '_')}`
-      const r = await supa(`/storage/v1/object/upload/sign/${BUCKET}/${path}`, { method: 'POST' })
+      const r = await supa(`/storage/v1/object/upload/sign/${BUCKET}/${path}`, { method: 'POST', body: '{}' })
       const data = await r.json()
       if (!r.ok || !data?.url) return res.status(502).json({ error: data?.message || 'Falha ao preparar o envio' })
       return res.status(200).json({ path, uploadUrl: `${process.env.VITE_SUPABASE_URL}/storage/v1${data.url}` })
