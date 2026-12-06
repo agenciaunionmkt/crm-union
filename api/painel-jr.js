@@ -45,7 +45,8 @@ async function lerDemanda(id) {
 
 export default async function handler(req, res) {
   const recebido = (req.headers.authorization || '').replace(/^Bearer\s+/i, '')
-  if (!tokenValido(recebido, process.env.PAINEL_JR_TOKEN)) {
+  // trim: valor colado na Vercel pode vir com quebra de linha no fim
+  if (!tokenValido(recebido, process.env.PAINEL_JR_TOKEN?.trim())) {
     return res.status(401).json({ error: 'Não autorizado' })
   }
 
