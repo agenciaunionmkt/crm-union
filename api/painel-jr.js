@@ -1,6 +1,7 @@
 // Função serverless (Vercel) — integração com o painel do JR (painel.ojralmeida.com.br).
 // O CRM continua sendo a fonte da verdade: o painel lê as demandas, muda o status
-// e anexa arquivos por aqui. Protegida por token próprio (PAINEL_JR_TOKEN).
+// e anexa arquivos por aqui. Protegida por token próprio (PAINEL_JR_TOKEN) e pelo
+// token do agente Muse (MUSE_TOKEN), que executa demandas de design pela mesma API.
 //
 // GET  ?id=<uuid>                         uma demanda
 // GET                                      quadro (abertas + concluídas nos últimos 30 dias)
@@ -46,7 +47,10 @@ async function lerDemanda(id) {
 export default async function handler(req, res) {
   const recebido = (req.headers.authorization || '').replace(/^Bearer\s+/i, '')
   // trim: valor colado na Vercel pode vir com quebra de linha no fim
-  if (!tokenValido(recebido, process.env.PAINEL_JR_TOKEN?.trim())) {
+  // confere as duas chaves sempre, para o tempo de resposta não indicar qual bateu
+  const aceitas = [process.env.PAINEL_JR_TOKEN, process.env.MUSE_TOKEN]
+    .map((t) => tokenValido(recebido, t?.trim()))
+  if (!aceitas.some(Boolean)) {
     return res.status(401).json({ error: 'Não autorizado' })
   }
 

@@ -12,7 +12,7 @@ O Ale cria as demandas aqui; o painel do JR (painel-jr) espelha as demandas e a 
 Vite + React (JS) + React Query + Tailwind 4, Supabase projeto `viijluufnradsjgqctac` (chaves novas `sb_publishable_`/`sb_secret_`). Funções serverless em `api/` na Vercel (`vercel.json` tira `/api` do rewrite do SPA).
 
 ## Mapa
-- `api/painel-jr.js`: ponte com o painel do JR (Bearer `PAINEL_JR_TOKEN`): lista, lê, muda status, assina upload e anexa no bucket `anexos`.
+- `api/painel-jr.js`: ponte com o painel do JR (Bearer `PAINEL_JR_TOKEN`) e com o agente Muse (Bearer `MUSE_TOKEN`, mesma API): lista, lê, muda status, assina upload e anexa no bucket `anexos`.
 - `api/agente-prompts.js`: leitura para a rotina `union-prompts-demandas` (Bearer `AGENTE_PROMPTS_TOKEN`).
 - `api/asaas.js` e `asaas-webhook.js`: cobranças em produção (PIX, boleto, assinatura). O webhook valida o pagamento direto na API do Asaas.
 - `api/contratos.js` e `contratos-webhook.js`: contratos pelo Autentique.
