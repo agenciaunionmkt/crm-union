@@ -13,7 +13,7 @@ import { listReunioes } from '../../lib/api/reunioes'
 import { demandStatusLabels, demandStatusStyles } from '../../lib/status'
 
 const FEITAS = ['entregue', 'aprovado', 'concluido']
-const PENDENTES = ['a_fazer', 'em_andamento']
+const PENDENTES = ['a_fazer', 'em_andamento', 'em_revisao']
 
 function formatBRL(value) {
   return (value ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
