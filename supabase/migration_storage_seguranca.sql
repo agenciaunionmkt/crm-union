@@ -48,3 +48,16 @@ create policy "attachments_select" on storage.objects for select to authenticate
   using (bucket_id = 'attachments' and (select public.auth_user_role()) in ('admin', 'equipe'));
 
 update storage.buckets set file_size_limit = 52428800 where id in ('anexos', 'attachments');
+
+-- Revisão 14/12/2026: funções com search_path fixo e upload no bucket antigo só pela equipe
+alter function public.auth_user_role() set search_path = public;
+alter function public.auth_user_cliente_id() set search_path = public;
+
+drop policy if exists "attachments_bucket_insert" on storage.objects;
+drop policy if exists "attachments_insert" on storage.objects;
+create policy "attachments_insert" on storage.objects for insert to authenticated
+  with check (bucket_id = 'attachments' and (select public.auth_user_role()) in ('admin', 'equipe'));
+
+-- Conferir: não pode sobrar nada fora de anexos_* e attachments_*
+select policyname, cmd, roles, qual, with_check
+from pg_policies where schemaname = 'storage' and tablename = 'objects';
